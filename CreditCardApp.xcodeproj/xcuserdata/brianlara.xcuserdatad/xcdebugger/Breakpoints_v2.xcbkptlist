@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Bucket
+   uuid = "7837B602-AF0E-4EFD-BF26-3DFA5C50AFA6"
+   type = "1"
+   version = "2.0">
+   <Breakpoints>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "E2DF9B08-B7FE-4E07-B41C-9ED1B325CBAD"
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "CreditCardApp/TransactionRepository.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "69"
+            endingLineNumber = "69"
+            landmarkName = "fetchRecentTransactions()"
+            landmarkType = "7">
+            <Locations>
+               <Location
+                  uuid = "E2DF9B08-B7FE-4E07-B41C-9ED1B325CBAD - e56935358bf22eac"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "(1) suspend resume partial function for CreditCardApp.URLSessionTransactionRemote.fetchRecentTransactions() async throws -&gt; Swift.Array&lt;CreditCardApp.CCTransaction&gt;"
+                  moduleName = "CreditCardApp.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/brianlara/Desktop/CreditCardApp/CreditCardApp/TransactionRepository.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "69"
+                  endingLineNumber = "69">
+               </Location>
+               <Location
+                  uuid = "E2DF9B08-B7FE-4E07-B41C-9ED1B325CBAD - 1a143ace6814e2f1"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "(2) await resume partial function for CreditCardApp.URLSessionTransactionRemote.fetchRecentTransactions() async throws -&gt; Swift.Array&lt;CreditCardApp.CCTransaction&gt;"
+                  moduleName = "CreditCardApp.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/brianlara/Desktop/CreditCardApp/CreditCardApp/TransactionRepository.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "69"
+                  endingLineNumber = "69">
+               </Location>
+               <Location
+                  uuid = "E2DF9B08-B7FE-4E07-B41C-9ED1B325CBAD - e9ac12bb069e74f9"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "(4) suspend resume partial function for CreditCardApp.URLSessionTransactionRemote.fetchRecentTransactions() async throws -&gt; Swift.Array&lt;CreditCardApp.CCTransaction&gt;"
+                  moduleName = "CreditCardApp.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/brianlara/Desktop/CreditCardApp/CreditCardApp/TransactionRepository.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "69"
+                  endingLineNumber = "69">
+               </Location>
+            </Locations>
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "8F4ECA55-B531-4529-A4FB-4DE1A06351C4"
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "CreditCardApp/TransactionRepository.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "45"
+            endingLineNumber = "45"
+            landmarkName = "refreshTransaction()"
+            landmarkType = "7">
+            <Locations>
+               <Location
+                  uuid = "8F4ECA55-B531-4529-A4FB-4DE1A06351C4 - d5a6c465ed9d4e80"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "(3) suspend resume partial function for CreditCardApp.GRDBRepository.refreshTransaction() async throws -&gt; ()"
+                  moduleName = "CreditCardApp.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/brianlara/Desktop/CreditCardApp/CreditCardApp/TransactionRepository.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "45"
+                  endingLineNumber = "45">
+               </Location>
+               <Location
+                  uuid = "8F4ECA55-B531-4529-A4FB-4DE1A06351C4 - 3f67a2bee61ac766"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "(4) await resume partial function for CreditCardApp.GRDBRepository.refreshTransaction() async throws -&gt; ()"
+                  moduleName = "CreditCardApp.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/brianlara/Desktop/CreditCardApp/CreditCardApp/TransactionRepository.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "45"
+                  endingLineNumber = "45">
+               </Location>
+               <Location
+                  uuid = "8F4ECA55-B531-4529-A4FB-4DE1A06351C4 - a5bf67f1194896bc"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "(7) suspend resume partial function for CreditCardApp.GRDBRepository.refreshTransaction() async throws -&gt; ()"
+                  moduleName = "CreditCardApp.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/brianlara/Desktop/CreditCardApp/CreditCardApp/TransactionRepository.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "45"
+                  endingLineNumber = "45">
+               </Location>
+               <Location
+                  uuid = "8F4ECA55-B531-4529-A4FB-4DE1A06351C4 - 5ac09eeb4e2a4ed"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "closure #1 @Sendable (GRDB.Database) throws -&gt; () in CreditCardApp.GRDBRepository.refreshTransaction() async throws -&gt; ()"
+                  moduleName = "CreditCardApp.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/brianlara/Desktop/CreditCardApp/CreditCardApp/TransactionRepository.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "45"
+                  endingLineNumber = "45">
+               </Location>
+            </Locations>
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "DD67B67D-AB1D-4DD1-AF80-5BFB5480EA3E"
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "CreditCardApp/TransactionRepository.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "46"
+            endingLineNumber = "46"
+            landmarkName = "refreshTransaction()"
+            landmarkType = "7">
+            <Locations>
+               <Location
+                  uuid = "DD67B67D-AB1D-4DD1-AF80-5BFB5480EA3E - 5ac09eeb4e2a4ca"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "closure #1 @Sendable (GRDB.Database) throws -&gt; () in CreditCardApp.GRDBRepository.refreshTransaction() async throws -&gt; ()"
+                  moduleName = "CreditCardApp.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/brianlara/Desktop/CreditCardApp/CreditCardApp/TransactionRepository.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "46"
+                  endingLineNumber = "46">
+               </Location>
+               <Location
+                  uuid = "DD67B67D-AB1D-4DD1-AF80-5BFB5480EA3E - 5ac09eeb4e2a4ca"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "closure #1 @Sendable (GRDB.Database) throws -&gt; () in CreditCardApp.GRDBRepository.refreshTransaction() async throws -&gt; ()"
+                  moduleName = "CreditCardApp.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/brianlara/Desktop/CreditCardApp/CreditCardApp/TransactionRepository.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "46"
+                  endingLineNumber = "46">
+               </Location>
+            </Locations>
+         </BreakpointContent>
+      </BreakpointProxy>
+   </Breakpoints>
+</Bucket>
