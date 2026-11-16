@@ -16,11 +16,26 @@ struct TransactionFeedView: View {
                 categoryPicker
                 
                 // Transaction List
-                List(viewModel.filteredTransactions) { transaction in
-                    TransactionRow(transaction: transaction)
+                List {
+                    ForEach(viewModel.filteredTransactions) { transaction in
+                        TransactionRow(transaction: transaction)
+                            .onAppear {
+                                Task {
+                                    await viewModel.loadMoreIfNeeded(currentItem: transaction)
+                                }
+                            }
+                    }
+                    
+                    if viewModel.isLoadingMore {
+                        HStack {
+                            Spacer()
+                            ProgressView()
+                            Spacer()
+                        }
+                        .listRowSeparator(.hidden)
+                    }
                 }
                 .listStyle(.plain)
-                // If list is empty, show empty state
                 .refreshable {
                     await viewModel.refresh()
                 }

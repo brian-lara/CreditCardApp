@@ -19,6 +19,7 @@ enum TransactionCategory: String, Codable, CaseIterable, Identifiable {
     var id: String { self.rawValue }
 }
 
+// In production create TransactionDTO for remote resourse and TransactionEntity for local DB
 struct CCTransaction: Codable, Identifiable, FetchableRecord, PersistableRecord{
     
     static let databaseTableName = "transactions"
@@ -56,7 +57,7 @@ struct CCTransaction: Codable, Identifiable, FetchableRecord, PersistableRecord{
 
 
 extension CCTransaction {
-    static func generateFakeData(count: Int = 100) -> [CCTransaction] {
+    static func generateFakeData(count: Int, beforeDate: Date? = nil) -> [CCTransaction] {
         // Map merchants to logical categories (excluding the .all filter)
         let merchantData: [(String, TransactionCategory)] = [
             ("Starbucks", .dining),
@@ -69,13 +70,18 @@ extension CCTransaction {
             ("Topgolf", .entertainment)
         ]
         
+        // If a date is given, generate records before it; otherwise use now (past 30 days)
+        let referenceDate = beforeDate ?? Date()
+        
         return (0..<count).map { _ in
             let merchant = merchantData.randomElement()!
             // Generate a random amount between $5 and $200
             let amount = Double(Int.random(in: 500...20000)) / 100.0
-            // Generate a random date within the last 30 days
-            let randomDaysAgo = Double.random(in: 0...30)
-            let randomDate = Date().addingTimeInterval(-randomDaysAgo * 86400)
+            // Generate a random date within the 30 days before the reference date.
+            // The lower bound of 0.001 days (~1.5 min) keeps dates strictly before
+            // a provided beforeDate instead of possibly equaling it.
+            let randomDaysAgo = Double.random(in: (beforeDate == nil ? 0 : 0.001)...30)
+            let randomDate = referenceDate.addingTimeInterval(-randomDaysAgo * 86400)
             
             return CCTransaction(
                 id: UUID().uuidString,
@@ -90,15 +96,3 @@ extension CCTransaction {
         }
     }
 }
-
-//try db.create(table:"transactions") { t in
-//    t.autoIncrementedPrimaryKey("id")
-//    t.column("amount", .double)
-//    t.column("transactionName", .text).notNull()
-//    t.column("date", .date).notNull()
-//    t.column("location", .text).notNull()
-//    t.column("transactionCategory", .text)
-//    t.column("merchantLogoURL", .text)
-//    t.column("merchantLogoThumbnailURL", .text)
-//    t.column("merchantName", .text)
-//}

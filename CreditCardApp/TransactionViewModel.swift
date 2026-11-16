@@ -14,6 +14,7 @@ final class TransactionViewModel: ObservableObject{
     @Published var searchText:String = ""
     @Published var selectedCategory: TransactionCategory = .all
     @Published private(set) var refreshError: String?
+    @Published private(set) var isLoadingMore = false
     
     //Mark: - State
     @Published private(set) var ccTransactions: [CCTransaction] = []
@@ -48,10 +49,37 @@ final class TransactionViewModel: ObservableObject{
     func refresh() async {
         refreshError = nil
         do {
-            // Unstructured Task: see note below about cancellation.
-            try await Task { try await repository.refreshTransaction() }.value
+            try await repository.refreshTransaction()
         } catch {
             refreshError = "Couldn't refresh. Showing saved transactions."
+        }
+    }
+    
+    // Called by each row as it appears; only the last visible-list row triggers a load.
+    func loadMoreIfNeeded(currentItem: CCTransaction) async {
+        guard !isLoadingMore,
+              currentItem.id == filteredTransactions.last?.id else { return }
+        await loadMore()
+    }
+    
+    func loadMore() async {
+        isLoadingMore = true
+        defer { isLoadingMore = false }
+        
+        do {
+            // Oldest record in the DB (not in the filtered list), so filters don't skew the cursor.
+            // If the DB is empty this returns nil, and generateFakeData falls back to "past 30 days".
+            let oldestDate = try await repository.oldestTransactionDate()
+            
+            let newRecords = CCTransaction.generateFakeData(
+                count: 50,
+                beforeDate: oldestDate
+            )
+            
+            try await repository.save(newRecords)
+            
+        } catch {
+            print("Failed to load more transactions: \(error)")
         }
     }
     

@@ -14,6 +14,8 @@ import Foundation
 protocol TransactionRepositoryProtocol{
     func observerRecentTransactions() -> AnyPublisher<[CCTransaction], Error>
     func refreshTransaction() async throws
+    func oldestTransactionDate() async throws -> Date?
+    func save(_ transactions: [CCTransaction]) async throws
 }
 
 // storage/data layer
@@ -31,12 +33,19 @@ final class GRDBRepository: TransactionRepositoryProtocol{
         let observation = ValueObservation.tracking { db in
             try CCTransaction
                 .order(Column("date").desc)
-                .limit(50)
                 .fetchAll(db)
         }
         
         // Bridge it to Combine
         return observation.publisher(in: dbWriter).eraseToAnyPublisher()
+    }
+    
+    func save(_ transactions: [CCTransaction]) async throws {
+        try await dbWriter.write { db in
+            for transaction in transactions {
+                try transaction.save(db)
+            }
+        }
     }
     
     func refreshTransaction() async throws {
@@ -46,6 +55,14 @@ final class GRDBRepository: TransactionRepositoryProtocol{
             for model in models {
                 try model.save(db)   // upsert by primary key
             }
+        }
+    }
+    
+    func oldestTransactionDate() async throws -> Date? {
+        try await dbWriter.read { db in
+            try CCTransaction
+                .select(min(Column("date")), as: Date.self)
+                .fetchOne(db)
         }
     }
 }
