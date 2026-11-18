@@ -2,11 +2,11 @@ import SwiftUI
 
 struct TransactionFeedView: View {
     // The view observes the ViewModel, but doesn't own the lifecycle of the data source
-    @StateObject private var viewModel: TransactionViewModel
+    @State private var viewModel: TransactionViewModel
     
     // Dependency Injection via initializer
     init(viewModel: TransactionViewModel) {
-        _viewModel = StateObject(wrappedValue: viewModel)
+        _viewModel = State(wrappedValue: viewModel)
     }
     
     var body: some View {
@@ -51,6 +51,9 @@ struct TransactionFeedView: View {
                 text: $viewModel.searchText,
                 prompt: "Search merchants..."
             )
+        }
+        .task {
+            viewModel.startObserving()
         }
     }
     

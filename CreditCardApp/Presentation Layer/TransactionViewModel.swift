@@ -8,23 +8,25 @@
 import Combine
 import Foundation
 
+@Observable
 @MainActor
-final class TransactionViewModel: ObservableObject{
+final class TransactionViewModel{
     // MARK: -Inputs
-    @Published var searchText:String = ""
-    @Published var selectedCategory: TransactionCategory = .all
-    @Published private(set) var refreshError: String?
-    @Published private(set) var isLoadingMore = false
+    var searchText:String = ""
+    var selectedCategory: TransactionCategory = .all
+    private(set) var refreshError: String?
+    private(set) var isLoadingMore = false
     
     //Mark: - State
-    @Published private(set) var ccTransactions: [CCTransaction] = []
+    private(set) var ccTransactions: [CCTransaction] = []
     
+    @ObservationIgnored
     private let repository:TransactionRepositoryProtocol
+    @ObservationIgnored
     private var cancellables = Set<AnyCancellable>()
     
     init(repository: TransactionRepositoryProtocol){
         self.repository = repository
-        bindDatabase()
     }
     
     // MARK: - Computed Outputs for the View
@@ -83,14 +85,20 @@ final class TransactionViewModel: ObservableObject{
         }
     }
     
-    private func bindDatabase(){
+    func startObserving(){
         repository.observerRecentTransactions()
             .receive(on: DispatchQueue.main)
-            .sink { _ in //Handle error state
-                
+            .sink { [weak self] completion in
+                if case .failure(let error) = completion {
+                    self?.handleObservationError(error)
+                }
             } receiveValue: { [weak self] freshData in
                 self?.ccTransactions = freshData
             }
             .store(in: &cancellables)
+    }
+    
+    private func handleObservationError(_ error: Error) {
+        print("Observation failed: \(error)")   // or os.Logger / crash reporter
     }
 }

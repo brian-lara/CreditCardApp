@@ -8,14 +8,48 @@
 import Combine
 import GRDB
 import Foundation
+import UIKit
 
-// abstract offline first protocol based repository for testability
-// Domain Layer
-protocol TransactionRepositoryProtocol{
-    func observerRecentTransactions() -> AnyPublisher<[CCTransaction], Error>
-    func refreshTransaction() async throws
-    func oldestTransactionDate() async throws -> Date?
-    func save(_ transactions: [CCTransaction]) async throws
+actor ImageOrTransactionCache<Key:Hashable, Value>{
+    private var storage: [Key: Value] = [:]
+    private var inFlightTasks: [Key: Task<Value, Error>] = [:]
+    
+    func value(for key: Key, loader: @Sendable @escaping () async throws -> Value) async throws -> Value{
+      if let cached = storage[key] {return cached}
+      if let existingTask = inFlightTasks[key]{return try await existingTask.value}
+
+      let task = Task{try await loader()}
+      inFlightTasks[key] = task
+
+      do{
+        let result = try await task.value
+        storage[key] = result
+        inFlightTasks[key] = nil
+        return result
+      }
+      catch let error{
+        inFlightTasks[key] = nil
+        throw error
+      }
+      
+    }
+}
+
+final class ImageRepository: ImageRepositoryProtocol {
+    private let cache = ImageOrTransactionCache<URL, UIImage>()
+    private let session: URLSession
+
+    init(session: URLSession = .shared) { self.session = session }
+
+    func image(for url: URL) async throws -> UIImage {
+        try await cache.value(for: url) { [session] in
+            let (data, _) = try await session.data(from: url)
+            guard let image = UIImage(data: data) else {
+                throw URLError(.cannotDecodeContentData)
+            }
+            return image
+        }
+    }
 }
 
 // storage/data layer
